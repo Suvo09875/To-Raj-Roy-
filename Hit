@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Answer My Questions</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: white;
+      text-align: center;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .container {
+      margin-top: 80px;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    input, select, button {
+      padding: 10px;
+      margin: 10px;
+      border-radius: 8px;
+      border: none;
+    }
+
+    button {
+      background: #ffcc00;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Floating bubbles animation */
+    .bubble {
+      position: absolute;
+      bottom: -100px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      animation: float 10s infinite;
+    }
+
+    @keyframes float {
+      from { transform: translateY(0); }
+      to { transform: translateY(-120vh); }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Hey! Answer these 😊</h2>
+
+  <form id="form">
+    <input type="text" placeholder="Favorite color?" name="color"><br>
+    <input type="text" placeholder="Dream travel place?" name="travel"><br>
+
+    <label>Do you want 1k Instagram followers?</label><br>
+    <select name="followers">
+      <option>Yes</option>
+      <option>No</option>
+    </select><br>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <h3 id="msg"></h3>
+</div>
+
+<script>
+  // Form submit animation
+  document.getElementById("form").addEventListener("submit", function(e){
+    e.preventDefault();
+    document.getElementById("msg").innerText = "Thanks! 🎉";
+
+    // Gesture: shake screen on submit
+    document.body.style.transform = "translateX(10px)";
+    setTimeout(() => {
+      document.body.style.transform = "translateX(-10px)";
+    }, 100);
+    setTimeout(() => {
+      document.body.style.transform = "translateX(0)";
+    }, 200);
+  });
+
+  // Gesture: swipe detection
+  let startX = 0;
+  document.addEventListener("touchstart", e => {
+    startX = e.touches[0].clientX;
+  });
+
+  document.addEventListener("touchend", e => {
+    let endX = e.changedTouches[0].clientX;
+
+    if (endX - startX > 100) {
+      alert("👉 You swiped right!");
+    }
+    if (startX - endX > 100) {
+      alert("👈 You swiped left!");
+    }
+  });
+
+  // Create floating bubbles
+  for (let i = 0; i < 10; i++) {
+    let bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.style.width = bubble.style.height = Math.random() * 50 + "px";
+    bubble.style.left = Math.random() * 100 + "vw";
+    bubble.style.animationDuration = (5 + Math.random() * 5) + "s";
+    document.body.appendChild(bubble);
+  }
+</script>
+
+</body>
+</html>
